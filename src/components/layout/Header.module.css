@@ -1,0 +1,111 @@
+.header {
+  font-family: var(--f-mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 22px 0;
+  border-bottom: var(--divider);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 0;
+}
+
+/* Contact page: tighter header with a rule under it, as in the mockup. */
+.ruled {
+  padding: 22px 0;
+  border-bottom: var(--divider);
+}
+
+.end {
+  justify-self: end;
+  text-align: right;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.link {
+  text-decoration: none;
+}
+
+.name {
+  font-weight: 700;
+}
+
+.active {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.pill:hover {
+  color: var(--pink);
+}
+
+.pillActive,
+.pillActive:hover {
+  background: var(--pink);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+
+.compact { display: none; }
+
+/* < 900px: compact bar — name left, "Let's talk" + menu right (HANDOFF §9). */
+@media (max-width: 899px) {
+  .wide { display: none; }
+
+  .home {
+    display: flex;
+    justify-content: space-between;
+    padding-top: calc(18px + env(safe-area-inset-top));
+  }
+
+  .compact {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .inner { flex-wrap: nowrap; }
+  .nav { gap: 10px; flex-wrap: nowrap; }
+  .pill { padding: 0 16px; white-space: nowrap; }
+}
+
+/* < 360: name + pill + menu button only just fit; tighten the pill. */
+@media (max-width: 359px) {
+  .nav, .compact { gap: 8px; }
+  .pill { padding: 0 12px; letter-spacing: .04em; }
+}
+
+/* Bigger hit area (≥ 24px tall) without changing the layout. */
+.link { position: relative; }
+.link::before { content: ''; position: absolute; inset: -6px -4px; }

@@ -1,0 +1,147 @@
+/* < 900px menu (HANDOFF §9 "Header & nav"). */
+
+.toggle {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+@media (max-width: 899px) {
+  .toggle { display: inline-flex; align-items: center; justify-content: center; }
+}
+
+/* Two pencil lines. */
+.burger,
+.burger::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.burger { position: relative; top: -3px; }
+
+.burger::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 0;
+}
+
+.sheet {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: calc(16px + env(safe-area-inset-top)) var(--gutter) calc(28px + env(safe-area-inset-bottom));
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(60,45,30,.07) 1px, transparent 1px);
+  background-size: 6px 6px;
+  box-shadow: 0 24px 40px -20px rgba(40,25,15,.5);
+  touch-action: none;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: var(--divider);
+  font-family: var(--f-mono);
+  font-size: 13px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.name { font-weight: 700; }
+
+.close {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Each link is a folder: a tab on top, a body with the word. */
+.folder {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 84px;
+  padding: 0 24px;
+  border-radius: 0 18px 18px 18px;
+  background: var(--folder);
+  box-shadow: 0 22px 34px -24px rgba(40,25,15,.45);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--f-display);
+  font-size: clamp(32px, 10vw, 46px);
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+
+.folder::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: var(--tab-at);
+  width: 38%;
+  height: 16px;
+  border-radius: 12px 12px 0 0;
+  background: var(--folder);
+}
+
+.links > :not(:first-child) .folder { border-radius: 18px; }
+
+.folder[aria-current='page'] { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.arrow {
+  font-family: var(--f-body);
+  font-size: 26px;
+}
+
+.foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Pull-up handle. */
+.grip {
+  align-self: center;
+  width: 48px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(30,28,26,.25);
+}

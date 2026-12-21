@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- paper sheet peeking out -->
+  <rect x="12" y="10" width="40" height="30" rx="3" fill="#FBF7F1" stroke="#1E1C1A" stroke-width="3"/>
+  <!-- folder back + tab -->
+  <path d="M6 20a4 4 0 0 1 4-4h14l5 5h25a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4Z" fill="#B23A6B" stroke="#1E1C1A" stroke-width="3" stroke-linejoin="round"/>
+  <!-- front pocket -->
+  <path d="M6 30h52v22a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4Z" fill="#F2A7C3" stroke="#1E1C1A" stroke-width="3" stroke-linejoin="round"/>
+</svg>

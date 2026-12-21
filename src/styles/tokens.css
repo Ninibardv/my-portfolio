@@ -1,0 +1,54 @@
+:root {
+  /* paper & ink */
+  --paper: #EFE9DF;
+  --paper-light: #FBF7F1;
+  --paper-2: #F4EFE6;
+  --rule: #E7E0D4;
+  --ink: #1E1C1A;
+  --ink-2: #2A2826;
+  --ink-soft: #3A3631;
+  --muted: #5E5850;
+
+  /* folders / accents */
+  --beige: #DCD3C3;
+  --pink: #F2A7C3;
+  --pink-soft: #EBC6CC;
+  --pink-deep: #B23A6B;
+  --pink-envelope: #E795B5;
+  --blue: #C3D0DC;
+  --lilac: #B9A8E8;
+  --note-yellow: #FFF3A8;
+
+  /* type */
+  --f-display: 'Archivo Black', sans-serif;
+  --f-serif: 'Instrument Serif', serif;
+  --f-soft: 'Bricolage Grotesque', system-ui, sans-serif;
+  --f-mono: 'Space Mono', monospace;
+  --f-hand: 'Caveat', cursive;
+  --f-body: 'Inter', system-ui, sans-serif;
+
+  /* motion */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-in: cubic-bezier(.5, 0, .75, 0);
+
+  /* shadows (paper) */
+  --shadow-paper: 0 14px 24px -12px rgba(40,25,15,.35);
+  --shadow-folder: inset 0 1px 0 rgba(255,255,255,.55), 0 -14px 26px -16px rgba(40,25,15,.45), 0 22px 34px -24px rgba(40,25,15,.4);
+  --shadow-tab: inset 0 1px 0 rgba(255,255,255,.45), 0 -8px 16px -10px rgba(40,25,15,.4);
+
+  /* layout */
+  --content-max: 1280px;
+  --gutter: 40px;
+  /* Vertical space between home sections (HANDOFF §9). */
+  --section-gap: 140px;
+  --divider: 1.5px solid rgba(30,28,26,.14);
+}
+
+/* HANDOFF §9: 40px desktop → 32px tablet → 20px phone. */
+@media (max-width: 1199px) {
+  :root { --gutter: 32px; --section-gap: 104px; }
+}
+
+@media (max-width: 599px) {
+  :root { --gutter: 20px; --section-gap: 72px; }
+}

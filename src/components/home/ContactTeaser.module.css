@@ -1,0 +1,95 @@
+/* "and that's a wrap." — docs/design/Main.dc.html, HANDOFF §4 Envelope */
+
+/* Card pokes ~40px above the envelope: ≥ 64px clear to the divider. */
+.section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 120px 0 104px;
+  border-top: var(--divider);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(56px, 8vw, 120px);
+  line-height: .9;
+  letter-spacing: -.03em;
+}
+
+.title em {
+  font-family: var(--f-serif);
+  font-weight: 400;
+}
+
+/* Folded paper: layered warm drop shadow over the whole envelope. */
+.envelope {
+  position: relative;
+  width: 400px;
+  max-width: 100%;
+  height: 250px;
+  rotate: 2deg;
+  filter: drop-shadow(0 26px 26px rgba(40,25,15,.22)) drop-shadow(0 4px 5px rgba(40,25,15,.14));
+}
+
+/* Inside of the envelope: shaded from the top, thin inner edge. */
+.back {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: #E58AAE;
+  background-image: linear-gradient(180deg, rgba(0,0,0,.14), rgba(0,0,0,0) 45%);
+  box-shadow: inset 0 0 0 1px rgba(120,40,70,.15);
+}
+
+.note {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  top: -40px;
+  height: 170px;
+  padding: 18px 20px;
+  background: var(--paper-light);
+  font-family: var(--f-hand);
+  font-size: 24px;
+  line-height: 1.25;
+  box-shadow: 0 -2px 0 rgba(255,255,255,.7) inset, 0 8px 16px -6px rgba(40,25,15,.25);
+}
+
+/* The whole note is clickable; the link text stays the accessible name. */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* Front pocket: light top edge → slightly darker bottom, V cut. */
+.front {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 150px;
+  border-radius: 0 0 8px 8px;
+  background: var(--pink);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 40%, rgba(120,40,70,.08));
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+/* Fold lines on the V (highlight + shadow) and faint side folds. */
+.folds {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 150px;
+  pointer-events: none;
+}
+
+@media (max-width: 599px) {
+  .section { padding: 72px 0 64px; }
+}

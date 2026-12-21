@@ -1,0 +1,345 @@
+.section {
+  padding-bottom: 0;
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 104px;
+  padding-top: 40px;
+  border-top: var(--divider);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: clamp(44px, 5vw, 72px);
+  line-height: 1;
+}
+
+.hint {
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Touch screens can't hover: swap the hint. */
+.hintTouch { display: none; }
+
+@media (hover: none) {
+  .hintPointer { display: none; }
+  .hintTouch { display: inline; }
+}
+
+/* Extra bottom room absorbs the +160px push when the first folder opens. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 160px;
+}
+
+.slot {
+  position: relative;
+  /* A pushed folder moves inside its slot; the slot's empty box must not
+     swallow clicks meant for the folder above it. */
+  pointer-events: none;
+}
+
+.slot > * {
+  pointer-events: auto;
+}
+
+/* Each folder after the first tucks under the one before, leaving tab + title strip. */
+.slot + .slot {
+  margin-top: -180px;
+}
+
+.link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.link:hover {
+  color: inherit;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible .tab {
+  outline: 2px solid var(--pink-deep);
+  outline-offset: 3px;
+}
+
+/* Tab */
+.tabRow {
+  display: flex;
+  padding-left: var(--tab-at, 0px);
+}
+
+.tab {
+  position: relative;
+  border-radius: 16px 16px 0 0;
+  padding: 14px 32px 10px;
+  font-family: var(--f-mono);
+  font-size: 15px;
+  letter-spacing: .06em;
+  box-shadow: var(--shadow-tab);
+}
+
+.tabDark {
+  background: var(--ink-2);
+  color: var(--paper);
+}
+
+/* Body */
+.body {
+  position: relative;
+  box-sizing: border-box;
+  height: 300px;
+  padding: 26px 40px;
+  box-shadow: var(--shadow-folder);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.16), rgba(0,0,0,.035));
+}
+
+.bodyDark {
+  background: var(--ink-2);
+  color: var(--paper);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 -14px 26px -16px rgba(40,25,15,.5), 0 24px 40px -24px rgba(40,25,15,.5);
+}
+
+/* Two sheets peeking out of the top edge */
+.sheetBack,
+.sheetFront {
+  position: absolute;
+  z-index: -1;
+  height: 80px;
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 -2px 8px -3px rgba(40,25,15,.25);
+}
+
+.sheetBack {
+  top: -30px;
+  left: 7%;
+  right: 32%;
+  background: var(--paper-2);
+}
+
+.sheetFront {
+  top: -16px;
+  left: 3%;
+  right: 6%;
+  background: repeating-linear-gradient(var(--paper-light) 0 13px, var(--rule) 13px 14px);
+}
+
+.sheetBackRight { left: 40%; right: 8%; }
+.sheetFrontRight { left: 30%; right: 3%; }
+
+.crease {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255,255,255,.45);
+}
+
+.creaseDark {
+  background: rgba(255,255,255,.08);
+}
+
+/* Work folder text */
+.text {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.title {
+  font-family: var(--f-display);
+  font-size: 34px;
+}
+
+.desc {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* Peeks */
+.peeks {
+  position: absolute;
+  top: -78px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.labelPeek {
+  align-self: flex-end;
+  margin-bottom: 26px;
+}
+
+/* About & CV folder */
+.aboutBody {
+  box-sizing: content-box;
+  height: auto;
+  padding: 48px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+}
+
+.story {
+  flex: 1 1 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.storyTitle {
+  font-family: var(--f-serif);
+  font-size: 46px;
+  line-height: 1.05;
+}
+
+.storyTitle em {
+  color: var(--pink);
+}
+
+.storyBody {
+  margin: 0;
+  max-width: 520px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #D8D1C5;
+}
+
+.file {
+  flex: 0 1 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 26px;
+  background: var(--paper-light);
+  color: var(--ink);
+  transform: rotate(2deg);
+  box-shadow: 0 18px 30px -14px rgba(0,0,0,.6);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.fileHead {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 8px;
+  font-weight: 700;
+}
+
+.fileRows {
+  margin: 0;
+}
+
+.fileRows > div {
+  display: flex;
+  gap: 1ch;
+}
+
+/* Dot leaders typed out like a form: every label padded to 19 characters. */
+.fileRows dt {
+  flex: 0 0 auto;
+  white-space: pre;
+}
+
+.fileRows dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.fileCtas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fileBtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: var(--f-body);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.fileBtnDark {
+  background: var(--ink);
+  color: var(--paper-light);
+}
+
+.fileBtnDark:hover {
+  color: var(--pink);
+}
+
+.fileBtnPink {
+  background: var(--pink);
+  color: var(--ink);
+}
+
+/* 600–899: staggered tabs kept, peeks ~80% (HANDOFF §9). */
+@media (max-width: 899px) {
+  .intro { margin-bottom: 88px; }
+  /* Smaller and seated higher so they clear the tabs and titles. */
+  .peeks { zoom: .62; top: -140px; align-items: flex-end; }
+  .aboutBody { padding: 36px 28px; gap: 32px; }
+  .storyTitle { font-size: 38px; }
+}
+
+/* < 600: tabs all left, 260px bodies, one polaroid + the label, overlap −150px. */
+@media (max-width: 599px) {
+  .intro { margin-bottom: 72px; }
+  .stack { padding-bottom: 130px; }
+  .slot + .slot { margin-top: -150px; }
+
+  .tabRow { padding-left: 0; justify-content: flex-start !important; }
+  .tab { padding: 12px 20px 8px; font-size: 13px; }
+
+  .body { border-radius: 0 20px 20px 20px !important; }
+  .body:not(.aboutBody) { height: 260px; padding: 22px 24px; }
+  .title { font-size: 28px; }
+
+  /* Small, beside the tab and just above the body edge, clear of every title. */
+  .peeks {
+    zoom: .46;
+    top: -150px;
+    align-items: flex-end;
+    left: auto !important;
+    right: 6px !important;
+  }
+  .peeks > :nth-child(2) { display: none; }
+
+  .aboutBody { padding: 32px 22px; }
+  .storyTitle { font-size: 34px; }
+  .file { transform: rotate(1.5deg); }
+}
+
+/* < 360: no room beside the tab for a polaroid — keep just the label. */
+@media (max-width: 359px) {
+  .peeks > :first-child { display: none; }
+  .peeks { top: -96px; }
+}

@@ -1,0 +1,519 @@
+/* "Right now" desk collage — docs/design/Main.dc.html, HANDOFF §4 + §9 */
+
+.section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+  /* Text block centred against the 520px desk (no gap under the stamp). */
+  align-items: center;
+  padding: 40px 0 var(--section-gap);
+  border-top: var(--divider);
+}
+
+.intro {
+  flex: 0 1 330px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.kicker {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: clamp(56px, 6vw, 88px);
+  line-height: .92;
+}
+
+.text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.stamp {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: 2px dashed var(--pink-deep);
+  color: var(--pink-deep);
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .08em;
+  rotate: -4deg;
+}
+
+/* ---------- Desk (≥ 900px): fixed 894 × 520 stage, scaled by JS ---------- */
+.deskWrap {
+  flex: 1 1 620px;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.desk {
+  flex: none;
+  position: relative;
+  width: 894px;
+  height: 520px;
+  transform-origin: top center;
+}
+
+.row { display: contents; }
+
+/* Objects tilt with the standalone `rotate` property so the drop-in transform
+   composes with it instead of replacing it. */
+.obj { position: absolute; }
+
+/* Notebook spread */
+.notebook {
+  left: 2%;
+  top: 56px;
+  width: 64%;
+  height: 360px;
+  display: flex;
+  rotate: -2deg;
+  box-shadow: 0 26px 40px -24px rgba(40,25,15,.55);
+  z-index: 1;
+}
+
+.notebookPin {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  margin-left: -9px;
+  z-index: 2;
+}
+
+.ruled,
+.grid {
+  flex: 1;
+  box-sizing: border-box;
+  font-family: var(--f-hand);
+  font-size: 25px;
+  line-height: 32px;
+}
+
+.ruled {
+  padding: 26px 18px 0 44px;
+  border-radius: 6px 0 0 6px;
+  background: var(--paper-light);
+  background-image:
+    linear-gradient(90deg, transparent 30px, rgba(178,58,107,.35) 30px 31px, transparent 31px),
+    repeating-linear-gradient(var(--paper-light) 0 31px, var(--rule) 31px 32px);
+  box-shadow: inset -14px 0 18px -14px rgba(40,25,15,.3);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spiral {
+  width: 14px;
+  background: repeating-linear-gradient(#8E877C 0 3px, transparent 3px 12px);
+  background-size: 4px 12px;
+  background-repeat: repeat-y;
+  background-position: center;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px 22px 0;
+  border-radius: 0 6px 6px 0;
+  background: var(--paper-light);
+  background-image:
+    linear-gradient(rgba(140,170,200,.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140,170,200,.22) 1px, transparent 1px);
+  background-size: 16px 16px;
+  box-shadow: inset 14px 0 18px -14px rgba(40,25,15,.3);
+}
+
+.accent { color: var(--pink-deep); }
+
+/* Polaroid */
+.polaroid {
+  margin: 0;
+  right: 3%;
+  top: 10px;
+  width: 250px;
+  box-sizing: border-box;
+  padding: 10px 10px 0;
+  background: var(--paper-light);
+  rotate: 5deg;
+  box-shadow: 0 20px 30px -20px rgba(40,25,15,.55);
+  z-index: 2;
+}
+
+.polaroidTape {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  margin-left: -30px;
+  width: 60px;
+  height: 18px;
+  background: rgba(242,167,195,.85);
+  transform: rotate(-4deg);
+}
+
+.polaroidImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 230 / 134;
+  object-fit: cover;
+}
+
+.polaroidCaption {
+  font-family: var(--f-hand);
+  font-size: 22px;
+  line-height: 40px;
+  text-align: center;
+}
+
+/* Record: sleeve + vinyl */
+.record {
+  right: 0;
+  top: 250px;
+  width: 360px;
+  height: 250px;
+  z-index: 3;
+}
+
+.sleeve {
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 220px;
+  height: 220px;
+  box-sizing: border-box;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--paper-light);
+  transform: rotate(-5deg);
+  box-shadow: 0 22px 32px -20px rgba(40,25,15,.55);
+  z-index: 2;
+}
+
+.sleeveTape {
+  position: absolute;
+  top: -9px;
+  left: 30px;
+  width: 62px;
+  height: 18px;
+  background: rgba(195,208,220,.95);
+  transform: rotate(4deg);
+}
+
+.nowPlaying {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  color: var(--muted);
+}
+
+.song {
+  font-family: var(--f-serif);
+  font-size: 34px;
+  line-height: .95;
+}
+
+.song em { color: var(--pink-deep); }
+
+.side {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.vinyl {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Soft shading: faint sheen, darker rim, warm pink shadow — no white rings. */
+  background:
+    radial-gradient(circle at 50% 50%, transparent 60%, rgba(178,58,107,.12) 98%),
+    conic-gradient(from 30deg, rgba(255,255,255,.14), rgba(255,255,255,0) 18%, rgba(255,255,255,0) 50%, rgba(255,255,255,.1) 64%, rgba(255,255,255,0) 82%, rgba(255,255,255,.14)),
+    repeating-radial-gradient(circle, #F2AFC8 0 2px, #EC9CBC 2px 4px);
+  box-shadow: 0 22px 30px -18px rgba(120,40,70,.45), 0 4px 8px -4px rgba(120,40,70,.25), inset 0 0 0 1px rgba(178,58,107,.2);
+  z-index: 1;
+  animation: spin 3.2s linear infinite paused;
+}
+
+/* Spins while the desk is hovered; on touch, while it is in view. */
+@media (hover: hover) {
+  .desk:hover .vinyl { animation-play-state: running; }
+}
+
+@media (hover: none) {
+  .desk[data-in-view] .vinyl { animation-play-state: running; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.label {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--ink-2);
+  box-shadow: 0 0 0 6px rgba(238,157,189,.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.labelText { position: absolute; inset: 0; }
+
+.hole {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.4);
+}
+
+/* Gamepad: the box is the mockup's anchor; body and label hang off it. */
+.gamepad {
+  left: 7%;
+  top: 268px;
+  width: 270px;
+  height: 150px;
+  rotate: -7deg;
+  z-index: 4;
+}
+
+.padInner { position: absolute; inset: 0; }
+
+.cable {
+  position: absolute;
+  left: 5px;
+  top: 61px;
+  overflow: visible;
+}
+
+.padBody {
+  position: absolute;
+  left: -140px;
+  top: 140px;
+  width: 270px;
+  height: 124px;
+  box-sizing: border-box;
+  padding: 0 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 28px 28px 40px 40px;
+  background: var(--blue);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.22), rgba(0,0,0,.04));
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.5), inset 0 -6px 0 rgba(40,60,90,.18), 0 24px 30px -18px rgba(40,25,15,.55);
+}
+
+.dpad { position: relative; width: 62px; height: 62px; }
+
+.dpadV,
+.dpadH {
+  position: absolute;
+  border-radius: 4px;
+  background: var(--ink-2);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.15);
+}
+
+.dpadV { left: 21px; top: 0; width: 20px; height: 62px; }
+.dpadH { left: 0; top: 21px; width: 62px; height: 20px; }
+
+.dpadDot {
+  position: absolute;
+  left: 26px;
+  top: 26px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+}
+
+.middle {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.pills { display: flex; gap: 8px; }
+
+.pills span {
+  width: 22px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--paper-light);
+  box-shadow: 0 1px 2px rgba(40,25,15,.25);
+  transform: rotate(-20deg);
+}
+
+.buttons { display: flex; gap: 10px; transform: rotate(-20deg); }
+
+.btnPink,
+.btnInk {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.btnPink { background: var(--pink); box-shadow: inset 0 -3px 0 rgba(120,40,70,.25), 0 2px 3px rgba(40,25,15,.2); }
+.btnInk { background: var(--ink-2); box-shadow: inset 0 -3px 0 rgba(0,0,0,.3), 0 2px 3px rgba(40,25,15,.2); }
+
+.padLabel {
+  position: absolute;
+  left: -158px;
+  top: 96px;
+  z-index: 2;
+  width: 150px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--paper-light);
+  transform: rotate(-6deg);
+  box-shadow: 0 10px 16px -10px rgba(40,25,15,.5);
+}
+
+.padTape {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  margin-left: -24px;
+  width: 48px;
+  height: 16px;
+  background: rgba(255,232,140,.75);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
+  transform: rotate(-5deg);
+}
+
+.padNote {
+  font-family: var(--f-hand);
+  font-size: 19px;
+  line-height: 1;
+  color: var(--pink-deep);
+}
+
+.padTitle {
+  font-family: var(--f-soft);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.1;
+}
+
+/* 900–1069: the desk wraps under the text. The gamepad hangs ~100px off the
+   desk's left edge, so leave that room (the JS scale uses the content box). */
+@media (min-width: 900px) and (max-width: 1069px) {
+  .deskWrap { padding-left: 100px; }
+}
+
+/* ---------- < 900px: simplified collage, still on a desk ---------- */
+@media (max-width: 899px) {
+  .section { gap: 40px; }
+  .intro { flex-basis: 100%; padding-top: 16px; }
+  .deskWrap { flex-basis: 100%; }
+
+  .desk {
+    flex: 1;
+    width: auto;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    padding-top: 12px;
+  }
+
+  .obj { position: relative; inset: auto; }
+
+  .notebook {
+    width: auto;
+    height: auto;
+    min-height: 300px;
+    rotate: -1.5deg;
+  }
+
+  .ruled, .grid { padding-bottom: 24px; }
+
+  /* Cluster under the notebook: fixed 520 × 456 stage scaled by JS. The
+     gamepad has the top row, its cable plugged into the notebook; the
+     polaroid and the record share the row below. */
+  .clusterWrap {
+    position: relative;
+    z-index: 2;
+    margin-top: -36px;
+  }
+
+  /* Absolute, so its unscaled 520px width never widens the column. */
+  .cluster {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 520px;
+    height: 456px;
+    margin-left: -260px;
+    transform-origin: top center;
+  }
+
+  .cluster .obj { position: absolute; }
+
+  .cluster .gamepad {
+    left: 226px;
+    top: -74px;
+    rotate: -4deg;
+  }
+
+  .cluster .polaroid {
+    left: 0;
+    top: 236px;
+    rotate: -4deg;
+  }
+
+  .cluster .record {
+    left: 232px;
+    top: 252px;
+    right: auto;
+    scale: .8;
+    transform-origin: 0 0;
+  }
+
+  .sleeve { transform: rotate(-3deg); }
+}
+
+@media (max-width: 599px) {
+  .notebook { flex-direction: column; min-height: 0; }
+  .spiral {
+    width: auto;
+    height: 14px;
+    background: repeating-linear-gradient(90deg, #8E877C 0 3px, transparent 3px 12px);
+    background-size: 12px 4px;
+    background-repeat: repeat-x;
+  }
+  .ruled { border-radius: 6px 6px 0 0; }
+  .grid { border-radius: 0 0 6px 6px; padding-left: 44px; }
+  .grid svg { width: 60%; }
+}

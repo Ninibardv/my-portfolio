@@ -1,0 +1,100 @@
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+  align-items: center;
+  padding: 64px 0 var(--section-gap);
+  position: relative;
+}
+
+.copy {
+  flex: 1 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  position: relative;
+}
+
+.intro {
+  margin: 0;
+  font-family: var(--f-hand);
+  font-size: 34px;
+  color: var(--ink-soft);
+  /* Standalone rotate, so the scroll-out translate can't overwrite it. */
+  rotate: -2deg;
+  transform-origin: left;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  /* Min 44px keeps "then I ship it." on one line on phones. */
+  font-size: clamp(44px, 8vw, 118px);
+  line-height: .92;
+  letter-spacing: -.02em;
+}
+
+.accent {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 1.12em;
+  letter-spacing: -.01em;
+  color: var(--pink-deep);
+}
+
+.line { display: block; }
+
+.body {
+  margin: 0;
+  max-width: 520px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: #4A453E;
+  text-wrap: pretty;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btnSolid {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btnSolid:hover {
+  color: var(--pink);
+}
+
+.btnOutline {
+  border: 2px solid var(--ink);
+}
+
+/* Tablet landscape: still two columns (HANDOFF §9), headline scaled to fit. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .copy { flex: 1 1 0; }
+  .title { font-size: 6.6vw; }
+}
+
+@media (max-width: 899px) {
+  .hero { padding-top: 40px; gap: 40px; }
+}
+
+@media (max-width: 599px) {
+  .intro { font-size: 28px; }
+}

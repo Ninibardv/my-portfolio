@@ -1,0 +1,458 @@
+/* CV page — values from docs/design/CV.dc.html */
+
+.lbl {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.h2 {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: clamp(40px, 4.5vw, 60px);
+  line-height: 1;
+}
+
+.stack14 { display: flex; flex-direction: column; gap: 14px; }
+
+.tabRow { display: flex; }
+
+.tab {
+  border-radius: 16px 16px 0 0;
+  padding: 14px 32px 10px;
+  font-family: var(--f-mono);
+  font-size: 15px;
+  letter-spacing: .06em;
+}
+
+.tabDark {
+  background: var(--ink-2);
+  color: var(--paper);
+}
+
+/* ---------- Personnel file ---------- */
+.file {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: center;
+  padding: 56px clamp(24px, 5vw, 64px);
+  border-radius: 0 24px 24px 24px;
+  background: var(--ink-2);
+  color: var(--paper);
+}
+
+.fileText {
+  container-type: inline-size;
+  flex: 1 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  /* "Bardavelidze" is ~7em wide: 14% of its column keeps it on one line
+     at any width, capped at the mockup's 100px. */
+  font-size: min(100px, 14cqi);
+  line-height: .92;
+}
+
+.role {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.role em { color: var(--pink); }
+
+.summary {
+  margin: 0;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #D8D1C5;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btnPink { background: var(--pink); color: var(--ink); }
+.btnPink:hover { color: var(--ink); background: var(--paper-light); }
+
+.btnGhost { border: 2px solid var(--paper); color: var(--paper); }
+.btnGhost:hover { color: var(--pink); border-color: var(--pink); }
+
+.photoCol {
+  flex: 0 1 300px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+/* Tilts use standalone `rotate`, so entrance transforms compose with them. */
+.photo {
+  margin: 0;
+  padding: 12px 12px 40px;
+  background: var(--paper-light);
+  rotate: 3deg;
+  box-shadow: 0 20px 34px -16px rgba(0,0,0,.7);
+}
+
+.photo img { display: block; width: 220px; height: 260px; object-fit: cover; object-position: 50% 30%; }
+
+.photoPh { font-size: 11px; }
+
+.stamp {
+  position: absolute;
+  bottom: -24px;
+  left: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid var(--pink);
+  color: var(--pink);
+  background: rgba(42,40,38,.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  rotate: -14deg;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* ---------- Experience ---------- */
+.experience {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  padding-top: 110px;
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.timeline {
+  --rail: clamp(20px, 3vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin: 0 0 0 8px;
+  padding: 0 0 0 var(--rail);
+  list-style: none;
+  border-left: 2px dashed var(--ink);
+}
+
+.job { position: relative; }
+
+.dot {
+  position: absolute;
+  left: calc(-1 * var(--rail) - 9px);
+  top: 20px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+}
+
+.jobTab {
+  border-radius: 14px 14px 0 0;
+  padding: 10px 24px 8px;
+  font-family: var(--f-mono);
+  font-size: 13px;
+}
+
+.jobCard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  padding: 30px 32px;
+  border-radius: 0 20px 20px 20px;
+  background: var(--paper-light);
+  box-shadow: 0 14px 30px -22px rgba(0,0,0,.4);
+}
+
+.jobWho {
+  flex: 0 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jobRole {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.05;
+}
+
+.jobCo {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 24px;
+}
+
+.jobType {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.jobWhat {
+  flex: 1 1 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.did {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.did li {
+  display: flex;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.did li > span:first-child {
+  color: var(--pink-deep);
+  font-weight: 700;
+}
+
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.tag {
+  padding: 5px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.related {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* ---------- Education / Languages / Recognition ---------- */
+.extras {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  padding-top: 110px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 32px;
+}
+
+.education {
+  gap: 18px;
+  background: var(--paper-light);
+  box-shadow: 0 14px 26px -20px rgba(0,0,0,.4);
+}
+
+.pair {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.degree {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 22px;
+}
+
+.school {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 20px;
+}
+
+.courses {
+  border-top: 1px dashed #CFC6B8;
+  padding-top: 16px;
+}
+
+.coursesTitle {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 18px;
+}
+
+.coursesList {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.languages {
+  gap: 14px;
+  background: var(--note-yellow);
+  rotate: -1.5deg;
+  box-shadow: 0 14px 26px -20px rgba(0,0,0,.4);
+}
+
+.languages .lbl { color: #4A453E; }
+
+.langRows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: 14px;
+}
+
+.langRows div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed #4A453E;
+  padding-bottom: 8px;
+}
+
+.langRows div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.langRows dd { margin: 0; }
+
+.learning {
+  margin-top: 6px;
+  font-family: var(--f-hand);
+  font-size: 24px;
+}
+
+.recognition {
+  gap: 14px;
+  border-radius: 20px;
+  background: var(--blue);
+}
+
+.recognition .lbl { color: var(--ink-2); }
+
+.recognitionList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* ---------- CTA band ---------- */
+.cta {
+  margin-top: 110px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 40px clamp(24px, 4vw, 56px);
+  border-radius: 24px;
+  background: var(--pink);
+}
+
+.ctaTitle {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1;
+}
+
+.btnOutline { border: 2px solid var(--ink); }
+.btnInk { background: var(--ink); color: var(--paper); }
+.btnInk:hover { color: var(--pink); }
+
+/* ---------- Responsive (HANDOFF §9) ---------- */
+@media (max-width: 1199px) {
+  /* Photo stays top-right beside the name, a little smaller. */
+  .file {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 32px;
+  }
+  .photoCol { zoom: .8; }
+
+  .extras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 899px) {
+  .photoCol { zoom: .6; }
+}
+
+@media (max-width: 599px) {
+  /* Photo above the name, stamp scaled with it. */
+  /* One grid column (not column flex: the name's container query needs a
+     definite width when the height is measured). */
+  .file { grid-template-columns: minmax(0, 1fr); }
+  .photoCol { order: -1; justify-self: center; zoom: .72; }
+  .photo { rotate: 2deg; }
+
+  .experience, .extras { padding-top: 72px; }
+  .cta { margin-top: 72px; }
+
+  /* Timeline rail at the far left; cards full width. */
+  .timeline { --rail: 16px; margin-left: 0; }
+  .jobCard { padding: 22px 20px; gap: 20px; }
+  .related { margin-left: 0; }
+
+  .extras { grid-template-columns: 1fr; }
+  .card { padding: 24px 22px; }
+  .languages { rotate: -1deg; }
+}

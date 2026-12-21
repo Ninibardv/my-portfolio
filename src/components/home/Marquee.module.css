@@ -1,0 +1,43 @@
+.band {
+  position: relative;
+  z-index: 5;
+  background: var(--pink);
+  border-bottom: 2px solid var(--ink);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 10px 0;
+  box-shadow: 0 8px 12px -8px rgba(40,25,15,.45);
+}
+
+.track {
+  display: inline-flex;
+  /* Full content width, so the -50% loop lands on a copy boundary. */
+  width: max-content;
+  /* Same as a word space, so the star before the name sits like every other one. */
+  gap: .3em;
+  padding-right: .3em;
+  /* Spec: 28s per copy. One loop (-50%) moves four copies. */
+  animation: marquee 112s linear infinite;
+  font-family: var(--f-display);
+  font-size: 18px;
+  letter-spacing: .02em;
+  will-change: transform;
+}
+
+.track > span {
+  /* Never shrink: a squeezed copy lets its last star spill onto the next name. */
+  flex: none;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+}
+
+@media (max-width: 599px) {
+  .track { font-size: 14px; }
+}

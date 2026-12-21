@@ -1,0 +1,7 @@
+/*
+ * Clip everything that pokes out of the page: the badge strap runs up past
+ * the top of the marquee, and macOS rubber-band scrolling would reveal it.
+ */
+.page {
+  overflow: clip;
+}

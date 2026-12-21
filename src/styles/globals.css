@@ -1,0 +1,64 @@
+@import './tokens.css';
+
+/*
+ * No global border-box: the mockups use content-box sizing everywhere except
+ * where they say otherwise, so components opt in to border-box one by one.
+ */
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--f-body);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(60,45,30,.07) 1px, transparent 1px);
+  background-size: 6px 6px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* No sideways scroll from tilted paper (HANDOFF §9). `clip`, unlike `hidden`,
+   makes no scroll container, so iOS can't pan sideways and sticky still works. */
+html,
+body {
+  overflow-x: clip;
+}
+
+a { color: var(--ink); }
+a:hover { color: var(--pink-deep); }
+
+img, svg { display: block; max-width: 100%; }
+
+/* <Picture> wrapper shouldn't affect layout: the <img> sizes against the real parent. */
+picture { display: contents; }
+
+button { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--pink-deep);
+  outline-offset: 3px;
+}
+
+.container {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

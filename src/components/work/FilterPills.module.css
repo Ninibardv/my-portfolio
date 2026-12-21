@@ -1,0 +1,46 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 56px;
+}
+
+.pill {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: 500 14px var(--f-body);
+  cursor: pointer;
+}
+
+.pill:hover {
+  color: var(--pink-deep);
+  border-color: var(--pink-deep);
+}
+
+.active,
+.active:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.pill { white-space: nowrap; flex: none; }
+
+/* Phones: one row that scrolls sideways, edges fading out (HANDOFF §9). */
+@media (max-width: 599px) {
+  .row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 calc(-1 * var(--gutter)) 0;
+    padding: 0 var(--gutter) 40px;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
+  }
+
+  .row::-webkit-scrollbar { display: none; }
+}

@@ -1,0 +1,13 @@
+/* Each word sits in a clip box it rises out of. The padding leaves room for
+   descenders and italic overhang; the negative margin cancels it. */
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0 .08em .16em;
+  margin: 0 -.08em -.16em;
+}
+
+.word {
+  display: inline-block;
+}

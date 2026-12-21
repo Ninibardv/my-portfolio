@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Work — UI/UX folders</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Instrument+Serif:ital@0;1&amp;family=Space+Mono:wght@400;700&amp;family=Caveat:wght@500;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EFE9DF}
+a{color:#1E1C1A}a:hover{color:#B23A6B}
+.ph{background:repeating-linear-gradient(135deg,#D6CEC1 0 10px,#CFC6B8 10px 20px)}
+.card .pk{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .pk{transform:translateY(-26px) rotate(var(--r))}
+.card .front{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .front{transform:translateY(6px)}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1E1C1A; background: #EFE9DF; background-image: radial-gradient(rgba(60,45,30,.07) 1px, transparent 1px); background-size: 6px 6px; padding-bottom: 80px">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 40px">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 0; font-family: 'Space Mono', monospace; font-size: 13px; text-transform: uppercase; letter-spacing: .08em">
+<a href="Main.dc.html" style="text-decoration: none; font-weight: 700">[YOUR NAME]</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
+<a href="Main.dc.html" style="text-decoration: underline; text-underline-offset: 6px">Work</a>
+<a href="CV.dc.html" style="text-decoration: none">CV</a>
+<a href="Contact.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; background: #1E1C1A; color: #EFE9DF; border-radius: 999px; text-decoration: none">Let's talk</a>
+</nav>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 48px 0 40px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<a href="Main.dc.html" style="font-family: 'Space Mono', monospace; font-size: 13px; text-decoration: none">← ALL FOLDERS / 01 PRODUCT DESIGN</a>
+<h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(52px, 6.5vw, 96px); line-height: .95">Projects <span style="font-style: italic">tucked</span> inside<br>my UI/UX folder</h1>
+</div>
+<p style="margin: 0; max-width: 360px; font-size: 16px; line-height: 1.55; color: #4A453E">Each folder is one project. Hover to peek inside, click to open the full case study.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 56px">
+<button style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 2px solid #1E1C1A; background: #1E1C1A; color: #EFE9DF; font: 500 14px Inter, sans-serif">All · 6</button>
+<button style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 2px solid #1E1C1A; background: transparent; color: #1E1C1A; font: 500 14px Inter, sans-serif">Mobile apps</button>
+<button style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 2px solid #1E1C1A; background: transparent; color: #1E1C1A; font: 500 14px Inter, sans-serif">Web</button>
+<button style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 2px solid #1E1C1A; background: transparent; color: #1E1C1A; font: 500 14px Inter, sans-serif">Design systems</button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 72px 40px">
+<sc-for list="{{ projects }}" as="p" hint-placeholder-count="6">
+<a href="Project.dc.html" class="card" style="display: flex; flex-direction: column; gap: 18px; text-decoration: none; color: inherit">
+<div style="position: relative; height: 300px">
+<div style="position: absolute; left: 0; right: 0; top: 30px; bottom: 0; background: {{ p.back }}; border-radius: 20px; box-shadow: 0 20px 30px -22px rgba(40,25,15,.45); background-image: linear-gradient(180deg, rgba(255,255,255,.14), rgba(0,0,0,.05))"></div>
+<div aria-hidden="true" style="position: absolute; left: 16px; right: 22px; top: 44px; bottom: 60px; background: #F4EFE6; border-radius: 6px; transform: rotate(-1.5deg); box-shadow: 0 2px 6px rgba(40,25,15,.15)"></div>
+<div aria-hidden="true" style="position: absolute; left: 12px; right: 12px; top: 56px; bottom: 50px; border-radius: 6px; background: repeating-linear-gradient(#FBF7F1 0 13px, #E7E0D4 13px 14px); box-shadow: 0 2px 6px rgba(40,25,15,.15)"></div>
+<div style="position: absolute; left: 0; top: 10px; width: 130px; height: 40px; background: {{ p.back }}; border-radius: 16px 16px 0 0"></div>
+<div class="pk ph" style="--r: -7deg; position: absolute; left: 34px; top: 4px; width: 130px; height: 150px; border: 8px solid #FBF7F1; transform: rotate(-7deg); box-shadow: 0 8px 16px -8px rgba(0,0,0,.35)"></div>
+<div class="pk" style="--r: 5deg; position: absolute; left: 150px; top: 20px; width: 120px; height: 200px; background: #1E1C1A; border-radius: 22px; padding: 6px; transform: rotate(5deg); box-shadow: 0 10px 18px -8px rgba(0,0,0,.4)"><div class="ph" style="height: 100%; border-radius: 17px"></div></div>
+<div class="pk" style="--r: -3deg; position: absolute; right: 24px; top: 40px; width: 110px; padding: 10px 12px; background: #FFF3A8; transform: rotate(-3deg); font-family: Caveat, cursive; font-size: 19px; line-height: 1.1; box-shadow: 0 6px 12px -6px rgba(0,0,0,.3)">{{ p.note }}</div>
+<div class="front" style="position: absolute; left: 0; right: 0; bottom: 0; height: 168px; background: {{ p.front }}; border-radius: 20px; padding: 22px 24px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 -14px 24px -14px rgba(40,25,15,.4), 0 18px 28px -20px rgba(40,25,15,.4); background-image: linear-gradient(180deg, rgba(255,255,255,.18), rgba(0,0,0,.04))">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Mono', monospace; font-size: 12px"><span>{{ p.num }}</span><span>{{ p.meta }}</span></div>
+<div style="font-family: 'Archivo Black', sans-serif; font-size: 28px; line-height: 1">{{ p.name }}</div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 0 4px"><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 24px">{{ p.tagline }}</span><span style="font-size: 20px">→</span></div>
+</a>
+</sc-for>
+</div>
+
+<div style="margin-top: 110px; padding-top: 32px; border-top: 1.5px solid #1E1C1A; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; letter-spacing: .06em">OTHER FOLDERS</span>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; background: #EBC6CC; border-radius: 14px 14px 4px 4px; text-decoration: none; font-family: 'Space Mono', monospace; font-size: 14px">02 — FRONTEND</a>
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; background: #C3D0DC; border-radius: 14px 14px 4px 4px; text-decoration: none; font-family: 'Space Mono', monospace; font-size: 14px">03 — iOS</a>
+<a href="CV.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; background: #2A2826; color: #EFE9DF; border-radius: 14px 14px 4px 4px; text-decoration: none; font-family: 'Space Mono', monospace; font-size: 14px">04 — CV</a>
+</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+renderVals() {
+const c = [['#F7C9D4','#F2B3C3'],['#8FB3A4','#A9C6B9'],['#F3B26B','#F7CB93'],['#EFC85C','#F4D98A'],['#D9A3E8','#E8BEF2'],['#8CC9E8','#B4DEF2']];
+const d = [
+['01','Mobile app · 2026','[Project name]','[one-line outcome]','[sticky: what made it special]'],
+['02','Web app · 2025','[Project name]','[one-line outcome]','[sticky note]'],
+['03','Design system · 2025','[Project name]','[one-line outcome]','[sticky note]'],
+['04','iOS app · 2025','[Project name]','[one-line outcome]','designed + built by me'],
+['05','Website · 2024','[Project name]','[one-line outcome]','[sticky note]'],
+['06','Concept · 2024','[Project name]','[one-line outcome]','[sticky note]']
+];
+return { projects: d.map((x, i) => ({ num: x[0], meta: x[1], name: x[2], tagline: x[3], note: x[4], back: c[i][0], front: c[i][1] })) };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,594 @@
+/* Contact page — values from docs/design/Contact.dc.html */
+
+.lbl {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  padding: 64px 0 72px;
+}
+
+.heroText {
+  flex: 1 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.intro {
+  margin: 0;
+  font-family: var(--f-hand);
+  font-size: 32px;
+  color: var(--ink-soft);
+  rotate: -2deg; /* standalone, so the entrance transform composes with it */
+  transform-origin: left;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(56px, 7.5vw, 112px);
+  line-height: .9;
+  letter-spacing: -.02em;
+}
+
+.title em {
+  font-family: var(--f-serif);
+  font-weight: 400;
+  color: var(--pink-deep);
+}
+
+.heroMeta {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.stamp {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  border: 3px dashed var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  rotate: -10deg; /* standalone, so the stamp-in scale composes with it */
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ---------- Two columns ---------- */
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 64px;
+  align-items: flex-start;
+  border-top: var(--divider);
+  padding-top: 48px;
+}
+
+.column {
+  flex: 1 1 460px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.colHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.handNote {
+  font-family: var(--f-hand);
+  font-size: 24px;
+  color: var(--pink-deep);
+}
+
+/* ---------- Flyer ---------- */
+.flyer {
+  position: relative;
+  margin: 0 6px;
+  rotate: -.8deg; /* standalone, so the entrance composes */
+  filter: drop-shadow(0 22px 28px rgba(40,25,15,.22)) drop-shadow(0 2px 3px rgba(40,25,15,.12));
+}
+
+.pin {
+  position: absolute;
+  z-index: 2;
+  top: -10px;
+  left: 50%;
+  margin-left: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--pink-deep);
+  box-shadow: inset -3px -3px 0 rgba(0,0,0,.2), 0 3px 4px rgba(0,0,0,.25);
+}
+
+.flyerSheet {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  padding: 52px 36px 46px;
+  text-align: center;
+  background: var(--paper-light);
+}
+
+.flyerLabel {
+  padding: 6px 12px;
+  border: 1.5px solid var(--ink);
+  font: 600 13px var(--f-body);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.flyerTitle {
+  font-family: var(--f-soft);
+  font-weight: 500;
+  font-size: clamp(40px, 4.2vw, 56px);
+  line-height: .98;
+  letter-spacing: -.025em;
+}
+
+.flyerTitle em {
+  font-style: normal;
+  color: var(--pink-deep);
+}
+
+.flyerBody {
+  max-width: 340px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.tabs {
+  display: flex;
+  gap: 5px;
+  margin-top: -1px;
+  padding: 0 2px;
+}
+
+.tearTab {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 230px;
+  padding: 16px 0 24px;
+  border: 0;
+  border-top: 2px dashed #CFC6B8;
+  background: var(--paper-light);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4px;
+  transform-origin: 50% 0;
+  touch-action: pan-x;
+  clip-path: polygon(0 0, 100% 0, 100% 96%, 82% 99%, 64% 96.5%, 46% 99.5%, 28% 96.8%, 12% 99%, 0 97%);
+}
+
+.tearTab:focus-visible {
+  outline: none;
+  background: #FFF;
+  border-top-color: var(--pink-deep);
+}
+
+.tabValue {
+  writing-mode: vertical-rl;
+  font: 600 14px/1.2 var(--f-body);
+  letter-spacing: .04em;
+  text-align: left;
+}
+
+.tabKind {
+  writing-mode: vertical-rl;
+  font: 400 10px/1.2 var(--f-mono);
+  letter-spacing: .1em;
+  color: var(--pink-deep);
+  text-align: left;
+}
+
+.stub {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 22px;
+  background: var(--paper-light);
+  border-top: 2px dashed #CFC6B8;
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 80% 95%, 60% 55%, 40% 100%, 20% 60%, 0 90%);
+}
+
+.toastSlot {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  width: 300px;
+  margin-left: -150px;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper-light);
+  text-align: center;
+  box-shadow: 0 14px 24px -12px rgba(0,0,0,.6);
+}
+
+.toastTitle {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--pink);
+}
+
+.toastNote {
+  font-family: var(--f-hand);
+  font-size: 24px;
+}
+
+.restock {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: 500 14px var(--f-body);
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.restock:disabled {
+  cursor: default;
+}
+
+/* ---------- Letter ---------- */
+.write {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  padding: 4px 0 30px;
+}
+
+.topic {
+  position: relative;
+  min-height: 44px;
+  padding: 0 16px 0 30px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px 10px 10px 4px;
+  background: var(--paper-light);
+  color: var(--ink);
+  font: 600 12px var(--f-body);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 6px 10px -8px rgba(40,25,15,.5);
+}
+
+.topicOn {
+  background: var(--pink);
+}
+
+.eyelet {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  margin-top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+.envelopeWrap {
+  position: relative;
+}
+
+.paper {
+  position: relative;
+  z-index: 2;
+  margin: 0 24px;
+  padding: 36px 34px 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: var(--paper-light);
+  background-image: repeating-linear-gradient(var(--paper-light) 0 39px, #EAE3D6 39px 40px);
+  rotate: -1deg; /* standalone, so the entrance composes */
+  box-shadow: 0 18px 36px -20px rgba(0,0,0,.45);
+}
+
+.reLabel {
+  position: absolute;
+  top: -24px;
+  right: 26px;
+  padding: 12px 18px 14px 30px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px 10px 10px 4px;
+  background: var(--pink);
+  box-shadow: 0 10px 18px -10px rgba(40,25,15,.45);
+}
+
+.reKicker {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 10px;
+}
+
+.reTopic {
+  display: block;
+  font: 600 13px var(--f-body);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.greeting {
+  font-family: var(--f-hand);
+  font-size: 30px;
+}
+
+.fld {
+  width: 100%;
+  box-sizing: border-box;
+  border: 0;
+  border-bottom: 1.5px solid var(--ink);
+  background: transparent;
+  padding: 10px 0;
+  font: 400 17px var(--f-body);
+  color: var(--ink);
+  outline: none;
+}
+
+.fld:focus {
+  border-bottom-color: var(--pink-deep);
+}
+
+.fld:focus-visible {
+  outline: none;
+}
+
+.message {
+  resize: vertical;
+  padding: 0;
+  font-family: var(--f-hand);
+  font-size: 24px;
+  line-height: 40px;
+}
+
+.envelopeFront {
+  position: relative;
+  z-index: 3;
+  margin-top: -110px;
+  height: 220px;
+  box-sizing: border-box;
+  padding-bottom: 26px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: 0 0 14px 14px;
+  background: var(--pink);
+  /* Paper lighting (HANDOFF §4 Envelope): light top edge, darker bottom. */
+  background-image: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 40%, rgba(120,40,70,.08));
+  filter: drop-shadow(0 -2px 0 rgba(255,255,255,.6));
+  clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%);
+}
+
+.seal {
+  min-height: 56px;
+  padding: 0 34px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 16px var(--f-body);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.seal:hover {
+  color: var(--pink);
+}
+
+.seal:disabled {
+  cursor: progress;
+  opacity: .8;
+}
+
+.envelopeBack {
+  position: relative;
+  z-index: 1;
+  margin-top: -320px;
+  height: 320px;
+  border-radius: 14px;
+  background: #E58AAE;
+  background-image: linear-gradient(180deg, rgba(0,0,0,.14), rgba(0,0,0,0) 45%);
+  box-shadow: inset 0 0 0 1px rgba(120,40,70,.15), 0 30px 40px -24px rgba(40,25,15,.45), 0 6px 10px -6px rgba(40,25,15,.25);
+}
+
+.error {
+  margin: 16px 0 0;
+  font-family: var(--f-hand);
+  font-size: 22px;
+  color: var(--pink-deep);
+}
+
+/* Sent */
+.sent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.sentEnvelope {
+  position: relative;
+  width: 340px;
+  max-width: 100%;
+  height: 210px;
+  border-radius: 14px;
+  background: var(--pink);
+  box-shadow: 0 20px 34px -18px rgba(0,0,0,.45);
+}
+
+.sentFlap {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px 14px 0 0;
+  background: var(--pink-envelope);
+  clip-path: polygon(0 0, 50% 55%, 100% 0);
+}
+
+.sentStamp {
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  width: 54px;
+  height: 64px;
+  border: 3px dotted var(--pink-deep);
+  background: var(--paper-light);
+}
+
+.sentTitle {
+  font-family: var(--f-display);
+  font-size: 40px;
+}
+
+.sentNote {
+  font-family: var(--f-hand);
+  font-size: 28px;
+}
+
+.again {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  font: 500 14px var(--f-body);
+  cursor: pointer;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  margin-top: 110px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1.5px solid var(--ink);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+/* ---------- Responsive (HANDOFF §9) ---------- */
+.flyer { container: flyer / inline-size; }
+
+/* Flyer narrower than 6 × 48px: two fringes of three, like a double-cut flyer. */
+@container flyer (max-width: 300px) {
+  .tabs { flex-wrap: wrap; row-gap: 8px; }
+  .tearTab, .stub { flex: 0 0 calc((100% - 10px) / 3); }
+  .tearTab { height: 160px; }
+}
+
+/* ≥ 900: flyer and letter side by side; below, stacked (hero → flyer → letter). */
+@media (min-width: 900px) {
+  /* Mockup bases (460 / 520) kept; no wrap, so both shrink together. */
+  .columns { flex-wrap: nowrap; }
+}
+
+@media (max-width: 899px) {
+  .column { flex-basis: 100%; }
+  .columns { gap: 56px; }
+}
+
+@media (max-width: 599px) {
+  .paper { margin: 0 8px; padding: 32px 22px 120px; }
+  .reLabel { right: 12px; }
+
+  .tabKind { font-size: 11px; }
+
+  /* Toast pinned to the bottom of the viewport (rendered into <body>). */
+  .toastSlot {
+    position: fixed;
+    z-index: 40;
+    left: 20px;
+    right: 20px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    width: auto;
+    margin: 0;
+  }
+
+  /* Topic tags: one sideways-scrolling row. */
+  .topics {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -22px;
+    padding: 4px 22px 30px;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .topics::-webkit-scrollbar { display: none; }
+  .topic { flex: none; white-space: nowrap; }
+
+  /* Narrower envelope, full-width seal button. */
+  .envelopeWrap { margin: 0 -4px; }
+  .envelopeFront { padding: 0 18px 22px; }
+  .seal { flex: 1; justify-content: center; }
+}
+
+/* Bigger hit area (≥ 24px tall) without changing the layout. */
+.footer a { position: relative; }
+.footer a::before { content: ''; position: absolute; inset: -6px -4px; }

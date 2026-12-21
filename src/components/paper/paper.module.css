@@ -1,0 +1,83 @@
+/* Shared paper primitives — values from docs/HANDOFF.md §4. */
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(135deg, #D6CEC1 0 10px, #CFC6B8 10px 20px);
+  font-family: var(--f-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  color: #4A453E;
+  text-align: center;
+}
+
+.polaroid {
+  position: relative;
+  display: inline-block;
+  background: var(--paper-light);
+  padding: 9px 9px 0;
+  box-shadow: var(--shadow-paper);
+}
+
+.polaroid img {
+  display: block;
+  object-fit: cover;
+}
+
+.caption {
+  font-family: var(--f-hand);
+  font-size: 19px;
+  line-height: 30px;
+  text-align: center;
+}
+
+.label {
+  position: relative;
+  display: inline-block;
+  background: var(--paper-light);
+  padding: 12px 14px 10px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 16px -10px rgba(40,25,15,.45);
+}
+
+.tape {
+  position: absolute;
+  width: 44px;
+  height: 16px;
+  background: rgba(242,167,195,.85);
+  pointer-events: none;
+}
+
+.tapeTop {
+  top: -9px;
+  left: 50%;
+  margin-left: -22px;
+}
+
+.pushpin {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--pink-deep);
+  box-shadow: inset -2px -3px 4px rgba(0,0,0,.3), inset 2px 2px 3px rgba(255,255,255,.35), 0 3px 4px rgba(40,25,15,.35);
+}
+
+.barcode {
+  background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 7px, transparent 7px 9px, var(--ink) 9px 10px, transparent 10px 13px);
+}
+
+/* Four-point star inline in text (see Starred). */
+.inlineStar {
+  display: inline-block;
+  width: .86em;
+  height: .86em;
+  margin: 0 .04em;
+  vertical-align: -.1em;
+  fill: currentColor;
+}

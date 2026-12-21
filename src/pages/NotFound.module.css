@@ -1,0 +1,56 @@
+.stub {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+.hand {
+  margin: 0;
+  font-family: var(--f-hand);
+  font-size: 34px;
+  color: var(--ink-soft);
+  transform: rotate(-2deg);
+  transform-origin: left;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(56px, 8vw, 118px);
+  line-height: .92;
+  letter-spacing: -.02em;
+}
+
+.title em {
+  font-family: var(--f-serif);
+  font-size: 1.12em;
+  color: var(--pink-deep);
+}
+
+.meta,
+.nav {
+  font-family: var(--f-mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+
+.meta { margin: 0; }
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 22px;
+  border-top: var(--divider);
+}
+
+.nav a { text-decoration: none; }
+
+/* Bigger hit area (≥ 24px tall) without changing the layout. */
+.nav a { position: relative; }
+.nav a::before { content: ''; position: absolute; inset: -6px -4px; }

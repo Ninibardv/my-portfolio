@@ -1,0 +1,36 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 0 48px;
+  border-top: 1.5px solid var(--ink);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+}
+
+/* Touch: 44px tap targets (desktop keeps the mockup's single text line). */
+@media (pointer: coarse), (max-width: 599px) {
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* Phones: links stacked, each a full 44px row. */
+@media (max-width: 599px) {
+  .footer { flex-direction: column; gap: 8px; }
+  .nav { flex-direction: column; gap: 0; }
+}
+
+/* Bigger hit area (≥ 24px tall) without changing the layout. */
+.nav a { position: relative; }
+.nav a::before { content: ''; position: absolute; inset: -6px -4px; }
